@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  解决问题的工具（overview）
-category: Know
+category: 知识
 tags: process
 keywords:
 description:
