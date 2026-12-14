@@ -2,7 +2,7 @@
 
 Personal blog built with **Jekyll** and published on **GitHub Pages**.
 
-Website: https://taobuilds.github.io/
+Website: https://taobuilds.cc/
 
 ## Sections
 - `/`: modern, responsive homepage

@@ -11,7 +11,7 @@ description: TaoBuilds，记录 AI 工具实测、自动化、工程实践与小
 title: TaoBuilds
 brief-intro: AI · 自动化 · 工程实践
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://taobuilds.github.io" # the base hostname & protocol for your site
+url: "https://taobuilds.cc" # the base hostname & protocol for your site
 
 permalink: /:year/:month/:day/:title/
 
