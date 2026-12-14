@@ -3,7 +3,7 @@ const picker=document.querySelector('#taoLang'), zh='zh-CN',current=document.doc
 const valid=x=>[...picker.options].some(o=>o.value===x);
 let saved;try{saved=localStorage.getItem('taoLocale')}catch{}
 const query=url.searchParams.get('lang');
-let lang=valid(query)?query:valid(saved)?saved:'en';
+let lang=valid(query)?query:valid(saved)?saved:current;
 function change(l,manual){
   const cross=(l===zh)!==(current===zh);
   const next=cross?new URL(picker.dataset.alternate,location.href):new URL(location.href);
@@ -33,6 +33,12 @@ document.title=document.title.split(' · ').map(tr).join(' · ');
 document.documentElement.lang=lang;
 document.querySelectorAll('[placeholder]').forEach(e=>{e.placeholder=tr(e.placeholder);e.setAttribute('aria-label',e.placeholder)});
 document.querySelectorAll('[data-search]').forEach(e=>e.dataset.search+=' '+e.textContent.trim());
+const status=document.querySelector('[data-filter-status]');
+if(status){
+ const [all,matches]={ja:['全件','検索結果'],de:['Alle Einträge','Treffer'],es:['Total','Resultados'],fr:['Total','Résultats']}[lang];
+ status.dataset.all=all+' (%count%)';status.dataset.matches=matches+' (%count%)';
+ document.querySelector('[data-filter-input]').dispatchEvent(new Event('input'));
+}
 const note=document.createElement('a');
 note.textContent={ja:'機械翻訳 · 英語の原文',fr:'Traduction automatique · Original anglais',es:'Traducción automática · Original en inglés',de:'Maschinelle Übersetzung · Englisches Original'}[lang];
 url.searchParams.set('lang','en');note.href=url.href;note.style.cssText='display:block;text-align:center;font-size:13px;padding:8px';

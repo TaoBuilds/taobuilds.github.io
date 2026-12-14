@@ -6,7 +6,7 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 
 const ORIGIN = 'http://127.0.0.1:8765';
-const PAGES = ['/', '/archive/', '/category/', '/tag/', '/about/', '/collection/'];
+const PAGES = ['/', '/zh/', '/archive/', '/category/', '/tag/', '/about/', '/collection/'];
 const ENGLISH_ARTICLES = {
   '/en/2019/03/13/java/': {original:'/2019/03/13/java/', content:'Choose a menu option.'},
   '/en/2018/03/25/where-will-you-be-in-five-years/': {original:'/2018/03/25/paper/', content:'Working backward'},
@@ -36,21 +36,22 @@ async function visit(browser, width, route, opts={}) {
   page.on('pageerror',err=>errors.push(String(err)));
   const response = await page.goto(ORIGIN+route,{waitUntil:'load',timeout:25000});
   assert.equal(response?.status(),200,'HTTP status '+route);
-  const english = route.startsWith('/en/');
+  const english = route==='/' || route.startsWith('/en/');
   const locale = english ? 'en' : 'zh-CN';
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
-  const toggle = page.locator('.site-language');
+  const toggle = page.locator('#taoLang');
   assert.ok(await toggle.isVisible(), 'Language switch hidden on '+route);
+  assert.equal(await toggle.locator('option').count(),6);
   const englishArticle = ENGLISH_ARTICLES[route];
   const translatedRoute = Object.keys(ENGLISH_ARTICLES).find(url => ENGLISH_ARTICLES[url].original === route);
   if (english || PAGES.includes(route) || translatedRoute) {
-    const pairedRoute = englishArticle?.original || translatedRoute || (english ? route.slice(3) : '/en'+route);
+    const pairedRoute = englishArticle?.original || translatedRoute || (['/', '/en/'].includes(route) ? '/zh/' : route==='/zh/' ? '/en/' : english ? route.slice(3) : '/en'+route);
     const otherLocale = english ? 'zh-CN' : 'en';
-    assert.equal(await toggle.getAttribute('href'), pairedRoute);
+    assert.equal(await toggle.getAttribute('data-alternate'), pairedRoute);
     assert.equal(await page.locator('head link[hreflang="'+otherLocale+'"]').getAttribute('href'),
-      'https://taobuilds.github.io'+pairedRoute);
+      'https://taobuilds.cc'+pairedRoute);
   } else {
-    assert.equal(await toggle.getAttribute('href'), '/en/');
+    assert.equal(await toggle.getAttribute('data-alternate'), '/en/');
   }
   if(!opts.blockCSS) {
     const cssCheck=await page.evaluate(()=>{
@@ -124,9 +125,9 @@ async function visit(browser, width, route, opts={}) {
     await visit(browser,375,'/archive/',{js:false,blockCSS:true});
     const english = await browser.newPage({ viewport:{width:375,height:800} });
     await english.goto(ORIGIN+'/en/about/');
-    await english.locator('.site-language').click();
+    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('zh-CN')]);
     assert.equal(new URL(english.url()).pathname, '/about/');
-    await english.locator('.site-language').click();
+    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('en')]);
     assert.equal(new URL(english.url()).pathname, '/en/about/');
     assert.equal(await english.locator('.interior-article h3').count(), 3);
     assert.ok(await english.getByRole('link', { name:'Follow TaoBuilds on X' }).isVisible());
@@ -147,9 +148,9 @@ async function visit(browser, width, route, opts={}) {
     await english.goto(ORIGIN+'/en/archive/');
     await english.getByRole('link', { name:'A Simple Array Manager in Java' }).click();
     assert.equal(new URL(english.url()).pathname, '/en/2019/03/13/java/');
-    await english.locator('.site-language').click();
+    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('zh-CN')]);
     assert.equal(new URL(english.url()).pathname, '/2019/03/13/java/');
-    await english.locator('.site-language').click();
+    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('en')]);
     assert.equal(new URL(english.url()).pathname, '/en/2019/03/13/java/');
 
     for (const [route, entry] of Object.entries(ENGLISH_ARTICLES)) {
@@ -174,7 +175,7 @@ async function visit(browser, width, route, opts={}) {
       return Array.from(doc.querySelectorAll('channel > language'), node => node.textContent);
     }, feedText);
     assert.deepEqual(channels, ['en'], 'well-formed English RSS');
-    assert.match(feedText, /<link>https:\/\/taobuilds.github.io\/en\/2019\/03\/13\/java\/<\/link>/);
+    assert.match(feedText, /<link>https:\/\/taobuilds.cc\/en\/2019\/03\/13\/java\/<\/link>/);
     const chineseFeed = await english.request.get(ORIGIN+'/feed.xml');
     const chineseFeedText = await chineseFeed.text();
     assert.equal(chineseFeed.status(), 200);
