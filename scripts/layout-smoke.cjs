@@ -39,19 +39,19 @@ async function visit(browser, width, route, opts={}) {
   const english = route==='/' || route.startsWith('/en/');
   const locale = english ? 'en' : 'zh-CN';
   assert.equal(await page.locator('html').getAttribute('lang'), locale);
-  const toggle = page.locator('#taoLang');
+  const toggle = page.locator(opts.js===false?'.site-language':'#taoLang');
   assert.ok(await toggle.isVisible(), 'Language switch hidden on '+route);
-  assert.equal(await toggle.locator('option').count(),6);
+  if(opts.js!==false)assert.equal(await toggle.locator('option').count(),6);
   const englishArticle = ENGLISH_ARTICLES[route];
   const translatedRoute = Object.keys(ENGLISH_ARTICLES).find(url => ENGLISH_ARTICLES[url].original === route);
   if (english || PAGES.includes(route) || translatedRoute) {
     const pairedRoute = englishArticle?.original || translatedRoute || (['/', '/en/'].includes(route) ? '/zh/' : route==='/zh/' ? '/en/' : english ? route.slice(3) : '/en'+route);
     const otherLocale = english ? 'zh-CN' : 'en';
-    assert.equal(await toggle.getAttribute('data-alternate'), pairedRoute);
+    assert.equal(await toggle.getAttribute(opts.js===false?'href':'data-alternate'), pairedRoute);
     assert.equal(await page.locator('head link[hreflang="'+otherLocale+'"]').getAttribute('href'),
       'https://taobuilds.cc'+pairedRoute);
   } else {
-    assert.equal(await toggle.getAttribute('data-alternate'), '/en/');
+    assert.equal(await toggle.getAttribute(opts.js===false?'href':'data-alternate'), '/en/');
   }
   if(!opts.blockCSS) {
     const cssCheck=await page.evaluate(()=>{
