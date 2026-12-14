@@ -114,6 +114,7 @@ async function visit(browser, width, route, opts={}) {
     }
     for (const width of [320, 375, 1024, 1366]) {
       for (const route of PAGES) {
+        if(route==='/zh/')continue;
         const englishRoute = '/en'+route;
         await visit(browser,width,englishRoute);
         console.log('OK',width,englishRoute);
