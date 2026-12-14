@@ -126,9 +126,13 @@ async function visit(browser, width, route, opts={}) {
     await visit(browser,375,'/archive/',{js:false,blockCSS:true});
     const english = await browser.newPage({ viewport:{width:375,height:800} });
     await english.goto(ORIGIN+'/en/about/');
-    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('zh-CN')]);
+    await english.waitForLoadState('load');
+    await english.locator('#taoLang').selectOption('zh-CN');
+    await english.waitForURL(url=>url.searchParams.get('lang')==='zh-CN');
     assert.equal(new URL(english.url()).pathname, '/about/');
-    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('en')]);
+    await english.waitForLoadState('load');
+    await english.locator('#taoLang').selectOption('en');
+    await english.waitForURL(url=>url.searchParams.get('lang')==='en');
     assert.equal(new URL(english.url()).pathname, '/en/about/');
     assert.equal(await english.locator('.interior-article h3').count(), 3);
     assert.ok(await english.getByRole('link', { name:'Follow TaoBuilds on X' }).isVisible());
@@ -149,9 +153,13 @@ async function visit(browser, width, route, opts={}) {
     await english.goto(ORIGIN+'/en/archive/');
     await english.getByRole('link', { name:'A Simple Array Manager in Java' }).click();
     assert.equal(new URL(english.url()).pathname, '/en/2019/03/13/java/');
-    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('zh-CN')]);
+    await english.waitForLoadState('load');
+    await english.locator('#taoLang').selectOption('zh-CN');
+    await english.waitForURL(url=>url.searchParams.get('lang')==='zh-CN');
     assert.equal(new URL(english.url()).pathname, '/2019/03/13/java/');
-    await Promise.all([english.waitForEvent('load'), english.locator('#taoLang').selectOption('en')]);
+    await english.waitForLoadState('load');
+    await english.locator('#taoLang').selectOption('en');
+    await english.waitForURL(url=>url.searchParams.get('lang')==='en');
     assert.equal(new URL(english.url()).pathname, '/en/2019/03/13/java/');
 
     for (const [route, entry] of Object.entries(ENGLISH_ARTICLES)) {
