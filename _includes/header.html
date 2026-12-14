@@ -10,7 +10,8 @@
       </ul>
     </nav>
     {% assign alternate_default = site.data.i18n[ui.alternate_language].prefix | append: '/' %}
-    <a class="site-language" href="{{ page.translation | default: alternate_default | relative_url }}" lang="{{ ui.alternate_language }}" hreflang="{{ ui.alternate_language }}">{{ ui.alternate_label }}</a>
+    <select data-alternate="{{ page.translation | default: alternate_default | relative_url }}" id="taoLang" aria-label="Language / 语言" style="font:inherit;font-size:14px;width:auto;max-width:120px;padding:7px;border:1px solid #92a49d;border-radius:9px;color:#173833;background:#fff;cursor:pointer"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="es">Español</option><option value="ja">日本語</option><option value="fr">Français</option><option value="de">Deutsch</option></select><noscript><a class="site-language" href="{{ page.translation | default: alternate_default | relative_url }}" lang="{{ ui.alternate_language }}" hreflang="{{ ui.alternate_language }}">{{ ui.alternate_label }}</a></noscript>
+<style>#taoLang{margin-left:auto;flex-shrink:0}@media(max-width:1150px){.site-nav{display:none!important}.site-mobile-nav{display:block!important}}@media(max-width:520px){.site-header__inner{gap:6px!important}.site-mobile-nav summary span+span{display:none}#taoLang{max-width:96px!important}}</style>
     <details class="site-mobile-nav">
       <summary aria-label="{{ ui.menu_toggle }}"><span aria-hidden="true">☰</span><span>{{ ui.menu }}</span></summary>
       <nav aria-label="{{ ui.mobile_navigation }}" class="site-mobile-nav__panel">
