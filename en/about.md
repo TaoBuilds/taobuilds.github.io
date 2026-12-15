@@ -27,7 +27,7 @@ This blog is where I write down what I tried, what I learned, and what I’d do 
 
 {{ project.en.description }}
 
-[Visit {{ project.en.name }}]({{ project.url }}) · [Source on GitHub]({{ project.repository }})
+[Visit {{ project.en.name }}]({{ project.url }})
 
 {% endfor %}
 

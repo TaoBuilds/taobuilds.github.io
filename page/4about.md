@@ -28,7 +28,7 @@ type: page
 
 {{ project.description }}
 
-[访问 {{ project.name }}]({{ project.url }}) · [GitHub 仓库]({{ project.repository }})
+[访问 {{ project.name }}]({{ project.url }})
 
 {% endfor %}
 
