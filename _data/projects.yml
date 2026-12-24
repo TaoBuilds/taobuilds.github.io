@@ -16,9 +16,49 @@
     description: An English-language journal for facilities and energy professionals, covering industrial energy efficiency, utility systems, smart factories, and predictive maintenance.
 - name: ProEngineerCalc
   subtitle: 工程计算工具箱
-  description: 提供暖通、电气、流体和结构四类共 20 个在线计算器。每个工具都列出输入参数、计算结果和计算依据，适合工程初步估算。
+  description: 提供暖通、电气、流体和结构四类共 22 个在线计算器。每个工具都列出输入参数、计算结果和计算依据，适合工程初步估算。
   url: https://calc.taobuilds.cc/
   en:
     name: ProEngineerCalc
     subtitle: Online engineering calculators
-    description: A collection of online HVAC, electrical, fluid, and structural calculators for preliminary engineering estimates.
+    description: A collection of 22 online HVAC, electrical, fluid, and structural calculators for preliminary engineering estimates, each showing inputs, results, and calculation basis.
+- name: TaoBuilds Tools
+  subtitle: 工程单位换算
+  description: 覆盖长度、质量、温度、压力、流量、能量、力、角度、频率和数据量等 15 类工程单位换算，支持快捷分类与复制结果。
+  url: https://tools.taobuilds.cc/
+  en:
+    name: TaoBuilds Tools
+    subtitle: Engineering unit converter
+    description: Convert 15 categories of engineering units, from length, mass, and temperature to pressure, flow, energy, force, angle, frequency, and data size, with quick category chips and result copying.
+- name: Physics Lab
+  subtitle: 互动物理实验
+  description: 在浏览器里做单摆与弹簧振子实验，调整摆长、质量、劲度系数和阻尼，观察周期与能量变化。
+  url: https://physics.taobuilds.cc/
+  en:
+    name: Physics Lab
+    subtitle: Interactive physics experiments
+    description: Explore pendulum and spring oscillator experiments in the browser by adjusting length, mass, stiffness, and damping while watching period and energy change.
+- name: AI Lab
+  subtitle: 浏览器里的神经网络
+  description: 在浏览器中训练一个小型神经网络分类器，支持 XOR、环形和螺旋数据集，可调整学习率与隐藏单元并查看损失曲线。
+  url: https://lab.taobuilds.cc/
+  en:
+    name: AI Lab
+    subtitle: Neural network in the browser
+    description: Train a small neural network classifier right in the browser with XOR, rings, and spiral datasets, tunable learning rate and hidden units, and a live loss curve.
+- name: Mini Games
+  subtitle: 休闲小游戏合集
+  description: 记忆配对、5×5 关灯挑战和 2048 三款小游戏，支持键盘、触屏滑动与屏幕按钮，适合亲子一起玩。
+  url: https://games.taobuilds.cc/
+  en:
+    name: Mini Games
+    subtitle: Casual mini game arcade
+    description: A small arcade with memory pairs, a 5x5 Lights Out challenge, and 2048, playable with keyboard, touch swipe, or on-screen controls.
+- name: Sprout
+  subtitle: 亲子成长记录
+  description: 记录 0–18 岁孩子的身高、体重、BMI 与头围，生成生长曲线并提供分龄指南；数据保存在本地，支持 CSV 导出与 JSON 备份恢复。
+  url: https://growth.taobuilds.cc/
+  en:
+    name: Sprout
+    subtitle: Growth charts and parenting guides
+    description: Track height, weight, BMI, and head circumference from birth to 18, plot growth curves, read age-based guides, and keep data local with CSV export and JSON backup.
